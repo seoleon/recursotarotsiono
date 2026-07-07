@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Generador de preguntas para tarot sí o no | Guía rápida</title>
+  <meta name="description" content="Genera preguntas claras para una tirada de tarot sí o no. Elige tu situación, objetivo y enfoque para ordenar una duda personal, laboral o sentimental.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="author" content="Tarot Videntes">
+
+  <!-- Sustituye TU_USUARIO por tu usuario real de GitHub -->
+  <link rel="canonical" href="https://TU_USUARIO.github.io/tarot-si-o-no/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Generador de preguntas para tarot sí o no">
+  <meta property="og:description" content="Crea preguntas más claras para ordenar tus dudas personales, laborales o sentimentales.">
+  <meta property="og:url" content="https://TU_USUARIO.github.io/tarot-si-o-no/">
+  <meta property="og:site_name" content="Guía de Tarot Sí o No">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Generador de preguntas para tarot sí o no">
+  <meta name="twitter:description" content="Crea preguntas más claras para ordenar tus dudas personales, laborales o sentimentales.">
+
+  <style>
+    :root {
+      --bg: #0d1022;
+      --bg-soft: #171b35;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-solid: #1c2140;
+      --line: rgba(255, 255, 255, 0.13);
+      --text: #f5f3ff;
+      --text-soft: #c9c6dd;
+      --purple: #aa8cff;
+      --purple-dark: #7654d8;
+      --gold: #f5c76a;
+      --mint: #9ff1d2;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
+      --radius: 24px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(170, 140, 255, 0.22), transparent 28%),
+        radial-gradient(circle at 90% 10%, rgba(245, 199, 106, 0.14), transparent 25%),
+        linear-gradient(160deg, #0c0f20 0%, #12172f 42%, #0b0e1e 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 16, 34, 0.72);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(245, 199, 106, 0.48);
+      border-radius: 12px;
+      color: var(--gold);
+      background: rgba(245, 199, 106, 0.08);
+      font-size: 17px;
+    }
+
+    .nav-link {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 94px 0 56px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 430px;
+      height: 430px;
+      left: -160px;
+      bottom: -200px;
+      border: 1px solid rgba(170, 140, 255, 0.18);
+      box-shadow:
+        0 0 0 65px rgba(170, 140, 255, 0.03),
+        0 0 0 130px rgba(170, 140, 255, 0.02);
+    }
+
+    .hero::after {
+      width: 240px;
+      height: 240px;
+      right: 5%;
+      top: 35px;
+      border: 1px solid rgba(245, 199, 106, 0.18);
+      box-shadow:
+        0 0 0 45px rgba(245, 199, 106, 0.025),
+        0 0 0 90px rgba(245, 199, 106, 0.015);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 15px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "✦";
+      font-size: 0.9rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: -0.045em;
+    }
+
+    h1 {
+      max-width: 720px;
+      font-size: clamp(2.55rem, 5.5vw, 5.1rem);
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero-text {
+      margin: 24px 0 0;
+      max-width: 650px;
+      color: var(--text-soft);
+      font-size: clamp(1rem, 1.5vw, 1.16rem);
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 13px;
+      padding: 13px 18px;
+      font-weight: 850;
+      font-size: 0.96rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #17111d;
+      background: linear-gradient(135deg, var(--gold), #ffe3a0);
+      box-shadow: 0 12px 30px rgba(245, 199, 106, 0.2);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-note {
+      margin-top: 18px;
+      max-width: 590px;
+      color: #aba7c4;
+      font-size: 0.87rem;
+    }
+
+    .hero-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      min-height: 390px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(170, 140, 255, 0.16), rgba(245, 199, 106, 0.07)),
+        rgba(255, 255, 255, 0.055);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .cards-orbit {
+      min-height: 340px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .tarot-card {
+      width: 154px;
+      height: 228px;
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 15px;
+      border: 1px solid rgba(245, 199, 106, 0.62);
+      background:
+        linear-gradient(160deg, rgba(245, 199, 106, 0.18), rgba(104, 71, 177, 0.26)),
+        #26234c;
+      box-shadow: 0 20px 34px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+    }
+
+    .tarot-card::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(245, 199, 106, 0.42);
+      border-radius: 10px;
+    }
+
+    .tarot-card strong,
+    .tarot-card small,
+    .tarot-card .symbol {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tarot-card .symbol {
+      font-size: 4.1rem;
+      color: var(--gold);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.32));
+    }
+
+    .tarot-card small {
+      color: #f4e7c8;
+      margin-top: 8px;
+      letter-spacing: 0.14em;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+    }
+
+    .tarot-card strong {
+      margin-top: 4px;
+      font-size: 0.85rem;
+    }
+
+    .card-one {
+      transform: translate(-94px, 22px) rotate(-14deg);
+    }
+
+    .card-two {
+      z-index: 2;
+      transform: translate(0, -16px);
+    }
+
+    .card-three {
+      transform: translate(94px, 22px) rotate(14deg);
+    }
+
+    .mini-label {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      white-space: nowrap;
+      border: 1px solid rgba(159, 241, 210, 0.38);
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: var(--mint);
+      background: rgba(5, 19, 28, 0.62);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-soft {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.026);
+    }
+
+    .section-header {
+      margin-bottom: 30px;
+      max-width: 760px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+
+    .section-header p {
+      margin: 16px 0 0;
+      color: var(--text-soft);
+    }
+
+    .generator {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      margin-bottom: 22px;
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #e9e6f6;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    select,
+    input {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      outline: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      background: rgba(7, 9, 25, 0.52);
+      font: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(170, 140, 255, 0.13);
+    }
+
+    option {
+      background: #171b35;
+      color: var(--text);
+    }
+
+    .field-help {
+      margin: 7px 0 0;
+      color: #aaa6c4;
+      font-size: 0.8rem;
+    }
+
+    .generator-result {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(245, 199, 106, 0.15), transparent 28%),
+        radial-gradient(circle at 0% 100%, rgba(170, 140, 255, 0.16), transparent 35%),
+        var(--card-solid);
+    }
+
+    .result-label {
+      color: var(--mint);
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .question-output {
+      margin: 18px 0 14px;
+      min-height: 128px;
+      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+      line-height: 1.24;
+      letter-spacing: -0.038em;
+    }
+
+    .result-tip {
+      margin: 0;
+      color: var(--text-soft);
+      max-width: 580px;
+    }
+
+    .result-actions {
+      margin-top: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .copy-feedback {
+      margin: 13px 0 0;
+      min-height: 1.4em;
+      color: var(--mint);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .step-number {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      color: #181225;
+      background: var(--gold);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      font-size: 1.15rem;
+    }
+
+    .step p {
+      margin: 10px 0 0;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .prose h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+    }
+
+    .prose h3 {
+      margin-top: 28px;
+      font-size: 1.25rem;
+    }
+
+    .prose p {
+      color: var(--text-soft);
+      margin: 14px 0;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .checklist li {
+      position: relative;
+      padding: 14px 15px 14px 46px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      width: 21px;
+      height: 21px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #151229;
+      background: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 1000;
+    }
+
+    .answer-card {
+      border: 1px solid rgba(245, 199, 106, 0.28);
+      border-radius: var(--radius);
+      padding: 30px;
+      background:
+        linear-gradient(140deg, rgba(245, 199, 106, 0.11), rgba(170, 140, 255, 0.12)),
+        rgba(255, 255, 255, 0.035);
+    }
+
+    .answer-card h3 {
+      color: var(--gold);
+      font-size: 1.55rem;
+    }
+
+    .answer-card p {
+      color: var(--text-soft);
+      margin: 14px 0 0;
+    }
+
+    .faq {
+      display: grid;
+      gap: 13px;
+      max-width: 900px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 0 18px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 18px 34px 18px 0;
+      position: relative;
+      color: var(--text);
+      font-weight: 850;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 13px;
+      color: var(--gold);
+      font-size: 1.55rem;
+      font-weight: 500;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details p {
+      margin: -3px 0 18px;
+      color: var(--text-soft);
+    }
+
+    .cta {
+      text-align: center;
+      border: 1px solid rgba(245, 199, 106, 0.27);
+      border-radius: 28px;
+      padding: 53px 28px;
+      background:
+        radial-gradient(circle at 50% -30%, rgba(245, 199, 106, 0.22), transparent 47%),
+        rgba(255, 255, 255, 0.035);
+    }
+
+    .cta h2 {
+      max-width: 730px;
+      margin: 0 auto;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+    }
+
+    .cta p {
+      max-width: 620px;
+      margin: 15px auto 0;
+      color: var(--text-soft);
+    }
+
+    .footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      color: #9b97b6;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer a {
+      color: #d8d3eb;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .generator,
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 66px;
+      }
+
+      .hero-card {
+        max-width: 580px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(var(--max), calc(100% - 28px));
+      }
+
+      .nav {
+        min-height: 64px;
+      }
+
+      .nav-link {
+        display: none;
+      }
+
+      .hero {
+        padding: 52px 0 36px;
+      }
+
+      .hero-card {
+        padding: 17px;
+        min-height: 330px;
+      }
+
+      .cards-orbit {
+        min-height: 292px;
+      }
+
+      .tarot-card {
+        width: 120px;
+        height: 181px;
+      }
+
+      .tarot-card .symbol {
+        font-size: 3.2rem;
+      }
+
+      .card-one {
+        transform: translate(-65px, 17px) rotate(-14deg);
+      }
+
+      .card-three {
+        transform: translate(65px, 17px) rotate(14deg);
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://TU_USUARIO.github.io/tarot-si-o-no/#webpage",
+        "url": "https://TU_USUARIO.github.io/tarot-si-o-no/",
+        "name": "Generador de preguntas para tarot sí o no",
+        "description": "Herramienta orientativa para crear preguntas claras antes de una tirada de tarot sí o no.",
+        "inLanguage": "es-ES",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Guía de Tarot Sí o No",
+          "url": "https://TU_USUARIO.github.io/"
+        },
+        "mainEntity": {
+          "@type": "SoftwareApplication",
+          "name": "Generador de preguntas para tarot sí o no",
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Web",
+          "isAccessibleForFree": true
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://TU_USUARIO.github.io/tarot-si-o-no/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo hacer una pregunta para una tirada de tarot sí o no?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Formula una sola duda, concreta y relacionada con una acción o decisión real. Evita mezclar varios asuntos en la misma pregunta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué significa una respuesta ambigua en tarot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Puede indicar que existen condiciones, información pendiente, emociones que revisar o una decisión que requiere más contexto antes de actuar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Debe el tarot sustituir una decisión importante?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Puede utilizarse como una herramienta de reflexión, pero las decisiones relevantes deben considerar información práctica, consecuencias y prioridades personales."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <span class="brand-mark">✦</span>
+        <span>Guía Tarot Sí o No</span>
+      </a>
+
+      <a class="nav-link" href="#generador">Crear una pregunta</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Recurso de reflexión personal</p>
+
+          <h1>Generador de preguntas para <span>tarot sí o no</span></h1>
+
+          <p class="hero-text">
+            Convierte una duda confusa en una pregunta más concreta. Elige el área,
+            tu objetivo y el enfoque que necesitas para ordenar una decisión personal,
+            laboral o sentimental.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#generador">Crear mi pregunta <span>→</span></a>
+            <a class="btn btn-secondary" href="https://tarotvidentes.com/tarot-si-o-no/" rel="noopener">Ver guía completa</a>
+          </div>
+
+          <p class="hero-note">
+            Esta herramienta es orientativa y está pensada para ayudarte a formular una duda con claridad.
+            No sustituye decisiones personales, profesionales, económicas, médicas o legales.
+          </p>
+        </div>
+
+        <div class="hero-card" aria-hidden="true">
+          <div class="cards-orbit">
+            <div class="tarot-card card-one">
+              <span class="symbol">☾</span>
+              <small>Pregunta</small>
+              <strong>Claridad</strong>
+            </div>
+
+            <div class="tarot-card card-two">
+              <span class="symbol">✦</span>
+              <small>Decisión</small>
+              <strong>Contexto</strong>
+            </div>
+
+            <div class="tarot-card card-three">
+              <span class="symbol">☉</span>
+              <small>Acción</small>
+              <strong>Avance</strong>
+            </div>
+
+            <span class="mini-label">Una duda · Una pregunta · Una acción</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="generador">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Generador gratuito</p>
+          <h2>Formula una pregunta más clara</h2>
+          <p>
+            Una consulta breve suele ser más útil cuando parte de una situación concreta
+            y no intenta resolver varios problemas a la vez.
+          </p>
+        </div>
+
+        <div class="generator">
+          <div class="panel">
+            <h3 class="panel-title">Define tu situación</h3>
+
+            <div class="form-group">
+              <label for="area">Área principal</label>
+              <select id="area">
+                <option value="decision">Decisión personal</option>
+                <option value="love">Amor y relaciones</option>
+                <option value="work">Trabajo y proyectos</option>
+                <option value="change">Cambio de etapa</option>
+                <option value="wellbeing">Bienestar y límites</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="goal">Qué necesitas ahora</label>
+              <select id="goal">
+                <option value="decide">Tomar una decisión</option>
+                <option value="understand">Entender un bloqueo</option>
+                <option value="prepare">Preparar una conversación</option>
+                <option value="compare">Comparar dos opciones</option>
+                <option value="act">Elegir un siguiente paso</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="style">Enfoque de la pregunta</label>
+              <select id="style">
+                <option value="closed">Pregunta cerrada</option>
+                <option value="open">Pregunta abierta</option>
+                <option value="action">Pregunta orientada a la acción</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="context">Tu contexto opcional</label>
+              <input id="context" type="text" maxlength="90" placeholder="Ej.: aceptar una nueva oferta laboral">
+              <p class="field-help">Escribe pocas palabras. El generador las añadirá si encajan con la pregunta.</p>
+            </div>
+
+            <button class="btn btn-primary" id="generateButton" type="button">
+              Generar pregunta <span>✦</span>
+            </button>
+          </div>
+
+          <div class="panel generator-result" aria-live="polite">
+            <div>
+              <p class="result-label">Tu pregunta orientativa</p>
+              <p class="question-output" id="questionOutput">
+                ¿Qué necesito comprender antes de tomar esta decisión?
+              </p>
+              <p class="result-tip" id="resultTip">
+                Intenta responderla conectando la reflexión con hechos reales, límites, prioridades y próximos pasos.
+              </p>
+            </div>
+
+            <div>
+              <div class="result-actions">
+                <button class="btn btn-secondary" id="copyButton" type="button">Copiar pregunta</button>
+                <a class="btn btn-primary" href="https://tarotvidentes.com/tarot-si-o-no/" rel="noopener">Consultar la guía <span>→</span></a>
+              </div>
+              <p class="copy-feedback" id="copyFeedback"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Cómo usarla</p>
+          <h2>Una duda bien formulada mejora la reflexión</h2>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Elige una sola situación</h3>
+            <p>
+              Evita reunir trabajo, amor, dinero y cambios personales en una misma consulta.
+              Define el asunto que necesita atención ahora.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Formula una pregunta concreta</h3>
+            <p>
+              Cambia preguntas generales como “¿qué pasará?” por otras relacionadas
+              con una decisión, una condición o una acción posible.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Convierte la claridad en acción</h3>
+            <p>
+              Tras la reflexión, identifica un paso realista: informarte, hablar,
+              revisar condiciones, poner límites o preparar un cambio.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container content-grid">
+        <article class="prose">
+          <p class="eyebrow">Preguntas de tarot sí o no</p>
+          <h2>No todas las dudas necesitan una respuesta inmediata</h2>
+
+          <p>
+            Una tirada de tarot sí o no puede ser útil cuando ayuda a poner orden en
+            una duda concreta. Sin embargo, una respuesta breve no tiene por qué ser
+            una orden ni una certeza absoluta.
+          </p>
+
+          <p>
+            En ocasiones, una respuesta ambigua refleja algo que necesita atención:
+            falta de información, miedo a equivocarse, una condición pendiente o una
+            conversación que todavía no se ha producido.
+          </p>
+
+          <h3>Transforma preguntas confusas</h3>
+
+          <p>
+            En lugar de preguntar “¿voy a tener éxito?”, puede resultar más útil
+            plantear “¿qué necesito priorizar para avanzar hacia mi objetivo?”.
+          </p>
+
+          <p>
+            En vez de “¿cuándo cambiará mi vida?”, una alternativa más clara puede ser
+            “¿qué cambio puedo empezar a realizar ahora?”.
+          </p>
+        </article>
+
+        <aside class="answer-card">
+          <h3>Checklist antes de consultar</h3>
+          <ul class="checklist">
+            <li>He definido una sola duda o decisión.</li>
+            <li>Mi pregunta se relaciona con una situación concreta.</li>
+            <li>No busco repetir la misma consulta hasta obtener la respuesta deseada.</li>
+            <li>Estoy dispuesto a considerar matices, condiciones y límites.</li>
+            <li>Voy a valorar los hechos reales antes de tomar una decisión.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>FAQ sobre preguntas de tarot sí o no</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>¿Cómo hacer una pregunta para una tirada de tarot sí o no?</summary>
+            <p>
+              Formula una sola duda, concreta y relacionada con una acción posible.
+              Por ejemplo: “¿Me conviene aceptar esta oferta?” o “¿Es buen momento para iniciar este proyecto?”.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Qué significa una respuesta ambigua?</summary>
+            <p>
+              Puede indicar que faltan datos, hay condiciones pendientes, existen emociones
+              que revisar o todavía no es el momento de tomar una decisión definitiva.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Es mejor una pregunta cerrada o abierta?</summary>
+            <p>
+              Una pregunta cerrada puede servir ante una decisión muy concreta. Una pregunta abierta
+              ayuda más cuando necesitas entender el contexto, el bloqueo o los pasos previos.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Puedo repetir la misma consulta varias veces?</summary>
+            <p>
+              No es recomendable. Repetir una pregunta de forma continua suele aumentar la confusión.
+              Es mejor anotar la reflexión, dejar pasar tiempo y volver a consultarla solo si ha cambiado algo relevante.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Puede el tarot sustituir una decisión importante?</summary>
+            <p>
+              No. Puede servir como herramienta de introspección, pero las decisiones profesionales,
+              económicas, médicas, legales o personales deben considerar información práctica y consecuencias reales.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta">
+        <p class="eyebrow">Siguiente paso</p>
+        <h2>Explora una guía completa para tu tirada de tarot sí o no</h2>
+        <p>
+          Aprende a distinguir preguntas cerradas, abiertas y mal formuladas para
+          interpretar una consulta con más contexto.
+        </p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn btn-primary" href="https://tarotvidentes.com/tarot-si-o-no/" rel="noopener">
+            Ir a Tarot Videntes <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Guía Tarot Sí o No</span>
+      <a href="https://tarotvidentes.com/tarot-si-o-no/" rel="noopener">Tarot sí o no</a>
+    </div>
+  </footer>
+
+  <script>
+    const questionOutput = document.getElementById("questionOutput");
+    const resultTip = document.getElementById("resultTip");
+    const area = document.getElementById("area");
+    const goal = document.getElementById("goal");
+    const style = document.getElementById("style");
+    const context = document.getElementById("context");
+    const generateButton = document.getElementById("generateButton");
+    const copyButton = document.getElementById("copyButton");
+    const copyFeedback = document.getElementById("copyFeedback");
+
+    const questions = {
+      decision: {
+        decide: {
+          closed: [
+            "¿Me conviene tomar esta decisión ahora?",
+            "¿Es un buen momento para avanzar con esta opción?",
+            "¿Esta decisión está alineada con mis prioridades actuales?"
+          ],
+          open: [
+            "¿Qué necesito comprender antes de tomar esta decisión?",
+            "¿Qué aspecto de esta situación estoy pasando por alto?",
+            "¿Qué prioridad debería valorar antes de elegir un camino?"
+          ],
+          action: [
+            "¿Qué paso realista puedo dar ahora para acercarme a una decisión más clara?",
+            "¿Qué acción me ayudaría a avanzar sin precipitarme?",
+            "¿Qué necesito preparar antes de decidir?"
+          ]
+        },
+        understand: {
+          closed: [
+            "¿El miedo está influyendo más que los hechos en esta decisión?",
+            "¿Necesito esperar antes de actuar?",
+            "¿Hay una condición importante que debería revisar?"
+          ],
+          open: [
+            "¿Qué está bloqueando mi claridad en esta situación?",
+            "¿Qué miedo o expectativa está influyendo en mi decisión?",
+            "¿Qué necesito observar con más calma antes de elegir?"
+          ],
+          action: [
+            "¿Qué puedo hacer para reducir la confusión en esta decisión?",
+            "¿Qué información debería buscar antes de avanzar?",
+            "¿Qué límite necesito definir antes de decidir?"
+          ]
+        },
+        prepare: {
+          closed: [
+            "¿Es buen momento para hablar de esta decisión con claridad?",
+            "¿Necesito preparar mejor esta conversación antes de tenerla?",
+            "¿Me conviene expresar mi postura ahora?"
+          ],
+          open: [
+            "¿Qué necesito comunicar con honestidad sobre esta decisión?",
+            "¿Qué aspecto debería aclarar antes de conversar?",
+            "¿Qué tono me ayudaría a expresar mi necesidad con claridad?"
+          ],
+          action: [
+            "¿Qué debo preparar antes de tener esta conversación?",
+            "¿Qué pregunta concreta puede ayudarme a aclarar esta situación?",
+            "¿Qué límite debería comunicar antes de seguir adelante?"
+          ]
+        },
+        compare: {
+          closed: [
+            "¿La primera opción encaja mejor con mis prioridades actuales?",
+            "¿Me conviene priorizar estabilidad antes que cambio?",
+            "¿La alternativa que estoy considerando es sostenible para mí?"
+          ],
+          open: [
+            "¿Qué diferencia esencial existe entre las dos opciones que valoro?",
+            "¿Qué necesidad cubre cada alternativa?",
+            "¿Qué riesgo debería tener más peso en mi decisión?"
+          ],
+          action: [
+            "¿Qué criterio puedo usar para comparar estas dos opciones?",
+            "¿Qué paso me ayudará a evaluar cada alternativa con más realismo?",
+            "¿Qué necesito definir antes de elegir entre ambas opciones?"
+          ]
+        },
+        act: {
+          closed: [
+            "¿Estoy preparado para dar el siguiente paso?",
+            "¿Me conviene actuar ahora en lugar de seguir esperando?",
+            "¿Este es el momento adecuado para iniciar el cambio?"
+          ],
+          open: [
+            "¿Qué necesito entender antes de dar el siguiente paso?",
+            "¿Qué parte de mí necesita más confianza para avanzar?",
+            "¿Qué condición debería cumplirse antes de actuar?"
+          ],
+          action: [
+            "¿Cuál es el siguiente paso más pequeño y útil que puedo dar?",
+            "¿Qué acción concreta puedo realizar esta semana?",
+            "¿Qué movimiento me acercaría a mi objetivo sin asumir un riesgo excesivo?"
+          ]
+        }
+      },
+
+      love: {
+        decide: {
+          closed: [
+            "¿Me conviene hablar con esta persona para aclarar la situación?",
+            "¿Es buen momento para avanzar en esta relación?",
+            "¿Necesito esperar antes de tomar una decisión sentimental?"
+          ],
+          open: [
+            "¿Qué necesito comprender sobre esta relación antes de decidir?",
+            "¿Qué aspecto emocional está influyendo más en mi duda?",
+            "¿Qué necesidad personal debería priorizar en esta situación?"
+          ],
+          action: [
+            "¿Qué paso puede ayudarme a recuperar claridad en esta relación?",
+            "¿Qué conversación necesito tener para entender mejor esta situación?",
+            "¿Qué límite me ayudaría a cuidar mi bienestar emocional?"
+          ]
+        },
+        understand: {
+          closed: [
+            "¿La falta de comunicación está generando más confusión?",
+            "¿Estoy idealizando esta situación?",
+            "¿Necesito observar los hechos con más calma?"
+          ],
+          open: [
+            "¿Qué está bloqueando la comunicación en esta relación?",
+            "¿Qué expectativa necesito revisar sobre esta situación?",
+            "¿Qué emoción está influyendo más en mi forma de decidir?"
+          ],
+          action: [
+            "¿Qué puedo hacer para comunicarme con más honestidad?",
+            "¿Qué límite debería establecer para cuidar mi equilibrio?",
+            "¿Qué necesito aclarar antes de seguir avanzando?"
+          ]
+        },
+        prepare: {
+          closed: [
+            "¿Es buen momento para expresar cómo me siento?",
+            "¿Me conviene tener una conversación clara ahora?",
+            "¿Necesito esperar antes de pedir una respuesta?"
+          ],
+          open: [
+            "¿Qué necesito comunicar con honestidad en esta relación?",
+            "¿Qué debería aclarar antes de tener esta conversación?",
+            "¿Qué actitud puede ayudarme a hablar con respeto y claridad?"
+          ],
+          action: [
+            "¿Cómo puedo preparar una conversación sincera y tranquila?",
+            "¿Qué pregunta me ayudaría a entender mejor esta situación?",
+            "¿Qué límite debo expresar para cuidar mi bienestar?"
+          ]
+        },
+        compare: {
+          closed: [
+            "¿Me conviene priorizar mi estabilidad emocional ahora?",
+            "¿Esta relación encaja con mis necesidades actuales?",
+            "¿Debo valorar más los hechos que las expectativas?"
+          ],
+          open: [
+            "¿Qué necesidad cubre cada opción que estoy valorando?",
+            "¿Qué diferencia existe entre lo que deseo y lo que realmente necesito?",
+            "¿Qué aspecto debería tener más peso antes de decidir?"
+          ],
+          action: [
+            "¿Qué criterio puede ayudarme a comparar estas opciones?",
+            "¿Qué necesito definir antes de elegir un camino?",
+            "¿Qué acción puede ayudarme a decidir desde la calma?"
+          ]
+        },
+        act: {
+          closed: [
+            "¿Estoy preparado para dar un paso en esta situación?",
+            "¿Me conviene actuar ahora en lugar de seguir esperando?",
+            "¿Es momento de expresar lo que necesito?"
+          ],
+          open: [
+            "¿Qué necesito comprender antes de actuar?",
+            "¿Qué miedo está frenando mi avance?",
+            "¿Qué condición debo revisar antes de tomar una decisión?"
+          ],
+          action: [
+            "¿Cuál es el siguiente paso más respetuoso para mí?",
+            "¿Qué puedo hacer ahora para ganar claridad?",
+            "¿Qué acción concreta puede ayudarme a cuidar mi bienestar emocional?"
+          ]
+        }
+      },
+
+      work: {
+        decide: {
+          closed: [
+            "¿Me conviene aceptar esta oportunidad profesional?",
+            "¿Es un buen momento para iniciar este proyecto?",
+            "¿Esta decisión laboral encaja con mis prioridades actuales?"
+          ],
+          open: [
+            "¿Qué necesito valorar antes de aceptar esta oportunidad?",
+            "¿Qué aspecto de mi situación laboral debería revisar antes de decidir?",
+            "¿Qué prioridad profesional necesito tener más clara?"
+          ],
+          action: [
+            "¿Qué paso práctico puedo dar antes de tomar esta decisión laboral?",
+            "¿Qué necesito preparar antes de iniciar este proyecto?",
+            "¿Qué acción puede ayudarme a evaluar esta oportunidad con más realismo?"
+          ]
+        },
+        understand: {
+          closed: [
+            "¿El miedo al cambio está condicionando esta decisión profesional?",
+            "¿Necesito más información antes de aceptar esta propuesta?",
+            "¿Hay una condición laboral que debería revisar con atención?"
+          ],
+          open: [
+            "¿Qué está bloqueando mi crecimiento profesional?",
+            "¿Qué necesito comprender sobre mi situación laboral actual?",
+            "¿Qué riesgo estoy valorando de forma poco clara?"
+          ],
+          action: [
+            "¿Qué información debería obtener antes de decidir?",
+            "¿Qué habilidad necesito desarrollar para avanzar?",
+            "¿Qué parte de mi situación laboral puedo mejorar ahora?"
+          ]
+        },
+        prepare: {
+          closed: [
+            "¿Es buen momento para hablar de mis condiciones laborales?",
+            "¿Me conviene plantear esta propuesta ahora?",
+            "¿Necesito preparar mejor esta conversación profesional?"
+          ],
+          open: [
+            "¿Qué necesito comunicar con claridad en esta conversación laboral?",
+            "¿Qué condición debería aclarar antes de aceptar esta oferta?",
+            "¿Qué aspecto de mi propuesta necesita más preparación?"
+          ],
+          action: [
+            "¿Qué debo preparar antes de negociar estas condiciones?",
+            "¿Qué pregunta concreta debería plantear antes de decidir?",
+            "¿Qué límite profesional necesito comunicar?"
+          ]
+        },
+        compare: {
+          closed: [
+            "¿La opción que ofrece más estabilidad encaja mejor conmigo ahora?",
+            "¿Me conviene priorizar aprendizaje antes que comodidad?",
+            "¿La nueva alternativa es sostenible a medio plazo?"
+          ],
+          open: [
+            "¿Qué necesidad profesional cubre cada opción?",
+            "¿Qué riesgo debería tener más peso antes de decidir?",
+            "¿Qué diferencia esencial existe entre estas alternativas?"
+          ],
+          action: [
+            "¿Qué criterio me ayudará a comparar ambas opciones?",
+            "¿Qué información necesito reunir antes de elegir?",
+            "¿Qué paso puede ayudarme a evaluar cada alternativa?"
+          ]
+        },
+        act: {
+          closed: [
+            "¿Estoy preparado para iniciar este cambio profesional?",
+            "¿Me conviene actuar ahora en lugar de seguir esperando?",
+            "¿Es el momento adecuado para dar el siguiente paso?"
+          ],
+          open: [
+            "¿Qué necesito entender antes de avanzar profesionalmente?",
+            "¿Qué parte de esta decisión requiere más atención?",
+            "¿Qué condición necesito revisar antes de actuar?"
+          ],
+          action: [
+            "¿Cuál es el siguiente paso más útil para avanzar profesionalmente?",
+            "¿Qué tarea concreta puedo realizar esta semana?",
+            "¿Qué acción puede acercarme a mi objetivo de forma sostenible?"
+          ]
+        }
+      },
+
+      change: {
+        decide: {
+          closed: [
+            "¿Me conviene iniciar esta nueva etapa ahora?",
+            "¿Es buen momento para realizar este cambio?",
+            "¿Esta transición está alineada con mis necesidades actuales?"
+          ],
+          open: [
+            "¿Qué necesito comprender antes de iniciar este cambio?",
+            "¿Qué aspecto de esta nueva etapa debería valorar con más calma?",
+            "¿Qué necesidad está guiando esta decisión?"
+          ],
+          action: [
+            "¿Qué paso concreto puede ayudarme a iniciar este cambio?",
+            "¿Qué necesito preparar antes de avanzar?",
+            "¿Qué acción hará esta transición más sostenible?"
+          ]
+        },
+        understand: {
+          closed: [
+            "¿El miedo a lo desconocido está bloqueando esta decisión?",
+            "¿Necesito cerrar una etapa antes de comenzar otra?",
+            "¿Hay una condición importante que todavía no he valorado?"
+          ],
+          open: [
+            "¿Qué está dificultando que avance hacia esta nueva etapa?",
+            "¿Qué necesito dejar atrás para iniciar este cambio?",
+            "¿Qué parte de esta transición requiere más cuidado?"
+          ],
+          action: [
+            "¿Qué puedo hacer para preparar este cambio con más calma?",
+            "¿Qué asunto pendiente necesito resolver?",
+            "¿Qué recurso puede ayudarme durante esta transición?"
+          ]
+        },
+        prepare: {
+          closed: [
+            "¿Es el momento adecuado para comunicar este cambio?",
+            "¿Necesito preparar mejor esta transición?",
+            "¿Me conviene hablar con alguien antes de avanzar?"
+          ],
+          open: [
+            "¿Qué necesito comunicar antes de iniciar esta etapa?",
+            "¿Qué aspecto debería aclarar para avanzar con más seguridad?",
+            "¿Qué conversación puede ayudarme a ordenar este cambio?"
+          ],
+          action: [
+            "¿Qué debo preparar antes de dar este paso?",
+            "¿Qué límite o condición necesito definir?",
+            "¿Qué acción puede hacer este cambio más claro y realista?"
+          ]
+        },
+        compare: {
+          closed: [
+            "¿Me conviene priorizar estabilidad durante esta transición?",
+            "¿La opción que implica cambio encaja con mi momento actual?",
+            "¿Necesito valorar más el largo plazo antes de elegir?"
+          ],
+          open: [
+            "¿Qué necesidad cubre cada camino que estoy valorando?",
+            "¿Qué diferencia existe entre estas dos etapas posibles?",
+            "¿Qué aspecto debería pesar más antes de decidir?"
+          ],
+          action: [
+            "¿Qué criterio me ayudará a elegir entre ambas alternativas?",
+            "¿Qué información necesito antes de decidir?",
+            "¿Qué pequeño paso me permitirá comprobar cuál opción encaja mejor?"
+          ]
+        },
+        act: {
+          closed: [
+            "¿Estoy preparado para dar este paso?",
+            "¿Me conviene actuar ahora?",
+            "¿Es momento de dejar atrás esta etapa?"
+          ],
+          open: [
+            "¿Qué necesito entender antes de avanzar?",
+            "¿Qué temor necesito revisar antes de actuar?",
+            "¿Qué condición debería cumplirse para iniciar este cambio?"
+          ],
+          action: [
+            "¿Cuál es el siguiente paso más útil para esta transición?",
+            "¿Qué puedo hacer ahora para acercarme a esta nueva etapa?",
+            "¿Qué acción concreta me ayudará a avanzar con calma?"
+          ]
+        }
+      },
+
+      wellbeing: {
+        decide: {
+          closed: [
+            "¿Me conviene priorizar mi bienestar en esta situación?",
+            "¿Necesito tomar distancia antes de decidir?",
+            "¿Este cambio puede ayudarme a recuperar equilibrio?"
+          ],
+          open: [
+            "¿Qué necesito comprender sobre mi bienestar actual?",
+            "¿Qué aspecto de esta situación está generando más desgaste?",
+            "¿Qué necesidad personal debería priorizar ahora?"
+          ],
+          action: [
+            "¿Qué paso puede ayudarme a recuperar calma y claridad?",
+            "¿Qué límite necesito definir para cuidar mi bienestar?",
+            "¿Qué acción realista puedo hacer hoy por mí?"
+          ]
+        },
+        understand: {
+          closed: [
+            "¿Estoy ignorando una señal importante de cansancio?",
+            "¿Necesito descansar antes de tomar una decisión?",
+            "¿El exceso de presión está influyendo en mi forma de pensar?"
+          ],
+          open: [
+            "¿Qué está afectando más a mi equilibrio emocional?",
+            "¿Qué límite necesito reconocer en esta situación?",
+            "¿Qué emoción requiere más atención y cuidado?"
+          ],
+          action: [
+            "¿Qué puedo hacer para reducir el desgaste actual?",
+            "¿Qué apoyo necesito buscar?",
+            "¿Qué hábito o límite puede ayudarme a recuperar equilibrio?"
+          ]
+        },
+        prepare: {
+          closed: [
+            "¿Es buen momento para expresar mis límites?",
+            "¿Necesito preparar una conversación para cuidar mi bienestar?",
+            "¿Me conviene pedir apoyo ahora?"
+          ],
+          open: [
+            "¿Qué necesito comunicar para proteger mi equilibrio?",
+            "¿Qué límite debería explicar con más claridad?",
+            "¿Qué apoyo me puede ayudar en esta situación?"
+          ],
+          action: [
+            "¿Cómo puedo preparar una conversación sobre mis límites?",
+            "¿Qué necesito pedir con claridad?",
+            "¿Qué acción puede ayudarme a cuidar mi energía?"
+          ]
+        },
+        compare: {
+          closed: [
+            "¿Me conviene elegir la opción que protege más mi bienestar?",
+            "¿Necesito priorizar descanso antes que exigencia?",
+            "¿La alternativa más tranquila encaja mejor con mi momento?"
+          ],
+          open: [
+            "¿Qué necesidad personal cubre cada alternativa?",
+            "¿Qué opción respeta mejor mis límites actuales?",
+            "¿Qué riesgo emocional debería valorar antes de decidir?"
+          ],
+          action: [
+            "¿Qué criterio me ayudará a decidir desde el autocuidado?",
+            "¿Qué información necesito antes de elegir?",
+            "¿Qué paso me permitirá valorar cada opción con más calma?"
+          ]
+        },
+        act: {
+          closed: [
+            "¿Estoy preparado para poner este límite?",
+            "¿Me conviene actuar ahora para cuidar mi bienestar?",
+            "¿Es momento de hacer un cambio en esta situación?"
+          ],
+          open: [
+            "¿Qué necesito entender antes de actuar?",
+            "¿Qué límite me está costando reconocer?",
+            "¿Qué condición debo cuidar antes de avanzar?"
+          ],
+          action: [
+            "¿Cuál es el siguiente paso más saludable que puedo dar?",
+            "¿Qué acción concreta puede reducir mi desgaste?",
+            "¿Qué puedo hacer hoy para proteger mi equilibrio?"
+          ]
+        }
+      }
+    };
+
+    const tips = {
+      closed: "Una pregunta cerrada funciona mejor cuando se centra en una situación concreta y una decisión real.",
+      open: "Una pregunta abierta puede ayudarte a comprender el contexto, el bloqueo o una necesidad que todavía no has identificado.",
+      action: "Después de reflexionar, busca una acción pequeña y realista que puedas realizar sin esperar una certeza absoluta."
+    };
+
+    function randomItem(items) {
+      return items[Math.floor(Math.random() * items.length)];
+    }
+
+    function addContext(question, userContext) {
+      const cleanContext = userContext.trim();
+
+      if (!cleanContext) {
+        return question;
+      }
+
+      const punctuation = question.endsWith("?") ? " " : ". ";
+      return question.replace("?", "") + " en relación con " + cleanContext.toLowerCase() + "?";
+    }
+
+    function generateQuestion() {
+      const selectedArea = area.value;
+      const selectedGoal = goal.value;
+      const selectedStyle = style.value;
+      const rawQuestion = randomItem(questions[selectedArea][selectedGoal][selectedStyle]);
+      const finalQuestion = addContext(rawQuestion, context.value);
+
+      questionOutput.textContent = finalQuestion;
+      resultTip.textContent = tips[selectedStyle];
+      copyFeedback.textContent = "";
+    }
+
+    async function copyQuestion() {
+      const text = questionOutput.textContent;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        copyFeedback.textContent = "Pregunta copiada. Puedes guardarla, revisarla y adaptarla a tu situación.";
+      } catch (error) {
+        copyFeedback.textContent = "No se ha podido copiar automáticamente. Selecciona el texto y cópialo manualmente.";
+      }
+    }
+
+    generateButton.addEventListener("click", generateQuestion);
+    copyButton.addEventListener("click", copyQuestion);
+
+    [area, goal, style].forEach((element) => {
+      element.addEventListener("change", generateQuestion);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
